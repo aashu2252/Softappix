@@ -1,0 +1,113 @@
+/* ============================================
+   SoftAppix Design Tokens — Warm Porcelain, Copper & 3D Light Lab
+   ============================================ */
+:root {
+  /* Brand & Premium Accent Colors (Light, Warm, Zero Blue, Zero Dark BG) */
+  --color-primary: #ea580c;          /* Burnished Copper-Coral */
+  --color-primary-hover: #c2410c;
+  --color-primary-deep: #9a3412;     /* 3D Button Lip */
+  --color-primary-soft: rgba(234, 88, 12, 0.09);
+  --color-primary-border: rgba(234, 88, 12, 0.28);
+
+  --color-violet: #9333ea;           /* Soft Plum Accent */
+  --color-violet-soft: rgba(147, 51, 234, 0.08);
+
+  --color-accent: #059669;           /* Live Signal Emerald */
+  --color-accent-soft: rgba(5, 150, 105, 0.1);
+  --color-accent-ink: #047857;
+
+  --color-danger: #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.08);
+
+  /* Light Porcelain Surfaces & Espresso Ink */
+  --color-bg: #faf8f5;               /* Warm Porcelain Canvas */
+  --color-surface: #ffffff;          /* Pure White 3D Card Surface */
+  --color-surface-alt: #f3efe9;      /* Warm Stone Surface */
+  --color-ink-strong: #1c1917;       /* Deep Espresso Ink */
+  --color-ink-body: #44403c;         /* Warm Charcoal */
+  --color-ink-muted: #78716c;        /* Muted Stone */
+  --color-ink-subtle: #a8a29e;
+  --color-border: #e7e2da;
+  --color-border-strong: #d6cfc5;
+
+  /* 3D Frosted Light Lab Panels */
+  --color-lab-bg: #ffffff;
+  --color-lab-surface: #faf8f5;
+  --color-lab-border: #e7e2da;
+  --color-lab-text: #1c1917;
+  --color-lab-muted: #78716c;
+
+  /* Premium Gradients */
+  --gradient-copper: linear-gradient(135deg, #fb923c 0%, #ea580c 52%, #c2410c 100%);
+  --gradient-copper-text: linear-gradient(90deg, #c2410c 0%, #ea580c 45%, #d97706 75%, #c2410c 100%);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-4xl: clamp(2.2rem, 4.6vw, 3.75rem);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* 3D & Soft Ambient Light Shadows */
+  --shadow-xs: 0 2px 6px rgba(28, 25, 23, 0.05);
+  --shadow-sm: 0 8px 22px -6px rgba(28, 25, 23, 0.08);
+  --shadow-md: 0 18px 40px -10px rgba(28, 25, 23, 0.12);
+  --shadow-lg: 0 28px 60px -14px rgba(28, 25, 23, 0.16);
+  --shadow-cta: 0 4px 0 #9a3412, 0 12px 26px rgba(234, 88, 12, 0.28);
+
+  /* Layout & Motion */
+  --container-max: 1200px;
+  --nav-height: 78px;
+  --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Backward-compatible aliases for Admin */
+  --primary-color: var(--color-primary);
+  --secondary-color: var(--color-ink-strong);
+  --accent-color: var(--color-accent);
+  --bg-primary: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-surface-alt: var(--color-surface-alt);
+  --dark-card: var(--color-surface);
+  --dark-bg: var(--color-bg);
+  --dark-border: var(--color-border);
+  --border-light: var(--color-border);
+  --text-primary: var(--color-ink-strong);
+  --text-secondary: var(--color-ink-muted);
+  --text-muted: var(--color-ink-subtle);
+  --success: var(--color-accent);
+  --font-family: var(--font-body);
+  --radius-base: var(--radius-md);
+  --spacing-gutter: var(--space-6);
+  --gradient-1: var(--gradient-copper);
+  --transition: var(--transition-base);
+}

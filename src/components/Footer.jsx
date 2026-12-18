@@ -1,76 +1,57 @@
 import React from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { AGENCY_INFO } from '../data/agencyData'
 
 export default function Footer() {
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  const handleContactLink = (e) => {
-    e.preventDefault()
-    if (location.pathname === '/') {
-      const contactSec = document.getElementById('contact')
-      if (contactSec) {
-        contactSec.scrollIntoView({ behavior: 'smooth' })
-      }
-    } else {
-      navigate('/', { state: { scrollToContact: true } })
-    }
-  }
-
-  const handleServiceLink = (hash) => {
-    navigate(`/services#${hash}`)
-    // Trigger scroll manually if already on services page
-    if (location.pathname === '/services') {
-      setTimeout(() => {
-        const el = document.getElementById(hash)
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' })
-        }
-      }, 50)
-    }
-  }
-
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-content">
-          <div className="footer-brand">
+        <div className="footer-grid">
+          <div>
             <Link to="/" className="logo">
-              <img src="/assets/logo-placeholder.svg" alt="SoftAppix Logo" className="logo-icon" />
-              <span className="logo-text">SoftAppix</span>
+              <img src="/assets/logo-placeholder.svg" alt="SoftAppix logo" className="logo-icon" loading="lazy" />
+              <span>SoftAppix</span>
             </Link>
-            <p className="footer-tagline">Empowering businesses with high-performance web solutions.</p>
+            <p style={{ fontSize: '0.875rem', maxWidth: '30ch', marginTop: '8px' }}>
+              Websites, custom software, mobile apps, logos, and workflow automations built for local businesses, B2B brands, and enterprises.
+            </p>
           </div>
-          <div className="footer-links">
-            <div className="footer-column">
-              <h4>Services</h4>
-              <ul>
-                <li><button onClick={() => handleServiceLink('web-development')} className="footer-nav-btn">Web Development</button></li>
-                <li><button onClick={() => handleServiceLink('digital-strategy')} className="footer-nav-btn">Digital Strategy</button></li>
-                <li><button onClick={() => handleServiceLink('ecommerce')} className="footer-nav-btn">E-commerce</button></li>
-                <li><button onClick={() => handleServiceLink('software-development')} className="footer-nav-btn">Software Development</button></li>
-              </ul>
-            </div>
-            <div className="footer-column">
-              <h4>Company</h4>
-              <ul>
-                <li><Link to="/about">About Us</Link></li>
-                <li><Link to="/case-studies">Case Studies</Link></li>
-                <li><a href="#contact" onClick={handleContactLink}>Contact</a></li>
-              </ul>
-            </div>
-            <div className="footer-column">
-              <h4>Connect</h4>
-              <ul>
-                <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
-              </ul>
-            </div>
+
+          <div className="footer-col">
+            <h4>Navigation</h4>
+            <ul className="footer-list">
+              <li><Link to="/work">Work</Link></li>
+              <li><Link to="/#services">Services</Link></li>
+              <li><Link to="/case-studies">Case Studies</Link></li>
+              <li><Link to="/why-us">Why Us</Link></li>
+              <li><Link to="/about">About</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Direct Contact</h4>
+            <ul className="footer-list">
+              <li><a href={`mailto:${AGENCY_INFO.email}`}>{AGENCY_INFO.email}</a></li>
+              <li><a href={AGENCY_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {AGENCY_INFO.phone}</a></li>
+              <li>{AGENCY_INFO.city}</li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Socials</h4>
+            <ul className="footer-list">
+              {AGENCY_INFO.socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} SoftAppix. All rights reserved. | Built with ❤️ in Indore</p>
+          <p>&copy; {new Date().getFullYear()} SoftAppix. All rights reserved.</p>
+          <p>Engineered in Indore, India</p>
         </div>
       </div>
     </footer>
