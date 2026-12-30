@@ -454,7 +454,7 @@ export const TEAM_MEMBERS = [
     coreStack: 'React, Vite, Node.js, Supabase, Tailwind',
     experienceSlot: '20+ builds delivered — add exact specialization & personal bio notes here',
     bio: 'Leads frontend engineering, custom database architecture, and mobile-first builds from 360px up. Ready-to-fill slot for founder background, technical milestones, and direct profile links.',
-    photo: '/assets/aashutosh-photo.jpg',
+    photo: null,
     socials: [
       { label: 'Email', href: 'mailto:softappix@gmail.com' },
       { label: 'WhatsApp', href: 'https://wa.me/918517072252' },
@@ -465,12 +465,12 @@ export const TEAM_MEMBERS = [
   {
     name: 'Purvi Rathi',
     role: 'Co-founder · AI Automation & Operations',
-    location: 'Indore, MP · Remote Worldwide',
+    location: 'Chhattisgarh, India · Remote Worldwide',
     focus: 'AI & WhatsApp Reply Flows, Discovery Meets & Client Ops',
     coreStack: 'WhatsApp Workflows, Cal.com Routing, Webhooks, CRM Sync',
     experienceSlot: 'Automation workflows & client scoping — upload photo & fill bio when ready',
     bio: 'Leads 15-minute discovery calls, customer response automation workflows, and smooth project delivery. Ready-to-fill placeholder slot for full co-founder bio, LinkedIn URL, and headshot.',
-    photo: '/assets/purvi-avatar.jpg',
+    photo: null,
     socials: [
       { label: 'WhatsApp', href: 'https://wa.me/918517072252' },
       { label: 'Book a 15-min Call', href: 'https://cal.com/softappix/30min' },

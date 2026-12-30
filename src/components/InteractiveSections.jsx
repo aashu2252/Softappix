@@ -27,36 +27,118 @@ const INDUSTRY_ICONS = {
 }
 
 export function HeroChatShowcase() {
-  const [activeId, setActiveId] = useState(HERO_CONVERSATIONS[0].id)
-  const scenario = HERO_CONVERSATIONS.find((c) => c.id === activeId) || HERO_CONVERSATIONS[0]
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [msgStep, setMsgStep] = useState(0)
+  const [wordCount, setWordCount] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isTransitioning, setIsTransitioning] = useState(false)
+
+  const scenario = HERO_CONVERSATIONS[activeIdx] || HERO_CONVERSATIONS[0]
+  const totalMessages = scenario.messages.length
+
+  const selectScenario = (idx) => {
+    if (idx === activeIdx) return
+    setIsTransitioning(true)
+    setTimeout(() => {
+      setActiveIdx(idx)
+      setMsgStep(0)
+      setWordCount(0)
+      setIsTransitioning(false)
+    }, 180)
+  }
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced) {
+      setMsgStep(totalMessages - 1)
+      setWordCount(999)
+      return undefined
+    }
+
+    const currentMsg = scenario.messages[msgStep]
+    if (!currentMsg) return undefined
+
+    const words = currentMsg.text.split(' ')
+
+    if (wordCount < words.length) {
+      const t = setTimeout(() => {
+        setWordCount((c) => c + 1)
+      }, 65)
+      return () => clearTimeout(t)
+    }
+
+    if (msgStep < totalMessages - 1) {
+      const t = setTimeout(() => {
+        setMsgStep((s) => s + 1)
+        setWordCount(0)
+      }, 360)
+      return () => clearTimeout(t)
+    }
+
+    if (!isPaused) {
+      const t = setTimeout(() => {
+        const nextIdx = (activeIdx + 1) % HERO_CONVERSATIONS.length
+        selectScenario(nextIdx)
+      }, 2400)
+      return () => clearTimeout(t)
+    }
+
+    return undefined
+  }, [activeIdx, msgStep, wordCount, isPaused, totalMessages, scenario])
 
   return (
-    <div className="chat-stage-card" aria-label="Customer conversation preview">
+    <div
+      className="chat-stage-card"
+      aria-label="Customer conversation preview"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="chat-stage-tabs" role="tablist" aria-label="Select conversation scenario">
-        {HERO_CONVERSATIONS.map((item) => (
+        <span
+          className="chat-tab-indicator"
+          style={{ transform: `translateX(${activeIdx * 100}%)` }}
+          aria-hidden="true"
+        />
+        {HERO_CONVERSATIONS.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             role="tab"
-            aria-selected={activeId === item.id}
-            className={`chat-stage-tab ${activeId === item.id ? 'active' : ''}`}
-            onClick={() => setActiveId(item.id)}
+            aria-selected={activeIdx === idx}
+            className={`chat-stage-tab ${activeIdx === idx ? 'active' : ''}`}
+            onClick={() => selectScenario(idx)}
           >
             {item.tabLabel}
           </button>
         ))}
       </div>
 
-      <div className="chat-thread" key={scenario.id} aria-live="polite">
-        {scenario.messages.map((msg, idx) => (
-          <div
-            key={`${scenario.id}-${idx}`}
-            className={`speech-bubble ${msg.sender === 'customer' ? 'bubble-customer' : 'bubble-softappix'}`}
-            style={{ animationDelay: `${idx * 90}ms` }}
-          >
-            {msg.text}
-          </div>
-        ))}
+      <div
+        className={`chat-thread ${isTransitioning ? 'chat-thread-fading' : ''}`}
+        key={scenario.id}
+        aria-live="polite"
+      >
+        {scenario.messages.slice(0, msgStep + 1).map((msg, idx) => {
+          const words = msg.text.split(' ')
+          const isCurrent = idx === msgStep
+          const isTyping = isCurrent && wordCount < words.length
+          const shownText = isCurrent
+            ? words.slice(0, wordCount).join(' ')
+            : msg.text
+
+          return (
+            <div
+              key={`${scenario.id}-${idx}`}
+              className={`speech-bubble ${msg.sender === 'customer' ? 'bubble-customer' : 'bubble-softappix'}`}
+            >
+              <span>{shownText || '\u00A0'}</span>
+              {isTyping && <span className="typing-caret" aria-hidden="true" />}
+            </div>
+          )
+        })}
       </div>
 
       <div className="chat-stage-footer">

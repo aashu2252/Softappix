@@ -138,13 +138,15 @@ export default function About() {
             {TEAM_MEMBERS.map((member) => (
               <TiltCard key={member.name} maxTilt={4}>
                 <article className="team-card" style={{ height: '100%' }}>
-                  <img
-                    src={member.photo}
-                    alt={`${member.name} portrait`}
-                    className="team-photo"
-                    loading="lazy"
-                  />
-                  <div style={{ minWidth: 0 }}>
+                  {member.photo && (
+                    <img
+                      src={member.photo}
+                      alt={`${member.name} portrait`}
+                      className="team-photo"
+                      loading="lazy"
+                    />
+                  )}
+                  <div style={{ minWidth: 0, width: '100%' }}>
                     <h3>{member.name}</h3>
                     <div className="team-role">{member.role}</div>
                     <p className="team-bio">{member.bio}</p>
