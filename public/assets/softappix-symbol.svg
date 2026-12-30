@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58" fill="none">
+  <!-- Top speech bubble: sharp bottom-left corner -->
+  <path d="M22 4H30C38.8366 4 46 11.1634 46 20V20C46 25.5228 41.5228 30 36 30H4V22C4 12.0589 12.0589 4 22 4Z" fill="#1C1917"/>
+  <!-- Bottom speech bubble: sharp top-right corner -->
+  <path d="M18 32H60V36C60 45.9411 51.9411 54 42 54H34C25.1634 54 18 46.8366 18 38V32Z" fill="#EA580C"/>
+</svg>

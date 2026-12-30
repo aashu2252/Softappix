@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import BrandLogo from './BrandLogo'
 
 const NAV_LINKS = [
   { to: '/work', label: 'Work' },
@@ -50,9 +51,8 @@ export default function Navbar() {
   return (
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <nav className="container nav-inner" aria-label="Primary Navigation">
-        <Link to="/" className="logo">
-          <img src="/assets/logo-placeholder.svg" alt="SoftAppix logo" className="logo-icon" />
-          <span>SoftAppix</span>
+        <Link to="/" className="logo" aria-label="SoftAppix Home">
+          <BrandLogo variant="dark" size={32} />
         </Link>
 
         <ul className="nav-center">
@@ -74,8 +74,7 @@ export default function Navbar() {
             onClick={handleStartProject}
             className="btn btn-primary nav-cta-desktop"
           >
-            Start a Project
-            <ArrowUpRight size={16} aria-hidden="true" />
+            Start a project
           </a>
 
           <a
@@ -83,7 +82,7 @@ export default function Navbar() {
             onClick={handleStartProject}
             className="btn btn-primary nav-cta-mobile-inline"
           >
-            Start a Project
+            Start a project
           </a>
 
           <button
@@ -135,8 +134,7 @@ export default function Navbar() {
                 onClick={handleStartProject}
                 className="btn btn-primary btn-full"
               >
-                Start a Project
-                <ArrowUpRight size={16} aria-hidden="true" />
+                Start a project
               </a>
             </div>
           </div>

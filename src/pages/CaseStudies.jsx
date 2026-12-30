@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { usePageMeta } from '../utils/usePageMeta'
+import TiltCard from '../components/TiltCard'
 import { FALLBACK_CASE_STUDIES } from '../data/agencyData'
 
 export default function CaseStudies() {
@@ -31,16 +32,34 @@ export default function CaseStudies() {
 
       if (error) throw error
 
-      const formatted = (data || []).map((study) => ({
-        ...study,
-        techUsed: study.tech_used || study.techUsed || [],
-        hardMetric:
+      const LEGACY_SEEDED_METRICS = new Set(['↑ 300%', '↓ 80%', 'Top 3', '↑ 200%', '+300% B2B Leads', '2.4x Faster Quotes'])
+
+      const formatted = (data || []).map((study) => {
+        const rawMetric =
           study.lead_increase ||
           study.seo_ranking ||
           study.organic_traffic ||
           study.bounce_rate ||
-          'Live Production'
-      }))
+          ''
+        const isLegacySeed = LEGACY_SEEDED_METRICS.has(rawMetric)
+        const matchingFallback = FALLBACK_CASE_STUDIES.find(
+          (f) => f.company.toLowerCase() === (study.company || '').toLowerCase()
+        )
+
+        if (isLegacySeed && matchingFallback) {
+          return {
+            ...matchingFallback,
+            id: study.id
+          }
+        }
+
+        return {
+          ...study,
+          previewImage: study.image_url || (matchingFallback ? matchingFallback.previewImage : undefined),
+          techUsed: study.tech_used || study.techUsed || [],
+          hardMetric: (isLegacySeed ? 'Live Build Breakdown' : rawMetric) || 'Live Production'
+        }
+      })
 
       setCaseStudies(formatted.length > 0 ? formatted : FALLBACK_CASE_STUDIES)
     } catch (err) {
@@ -60,24 +79,23 @@ export default function CaseStudies() {
 
   return (
     <>
-      <section className="page-hero-sub blueprint-grid-bg">
+      <header className="page-intro">
         <div className="container">
           <div className="breadcrumb">
             <Link to="/">Home</Link>
             <span>/</span>
             <span>Case Studies</span>
           </div>
-          <span className="section-eyebrow">Proven Outcomes</span>
-          <h1 className="section-title" style={{ fontSize: 'var(--text-4xl)' }}>
-            Problem. Solution. <span className="highlight">Measurable Result.</span>
+          <h1>
+            Build Breakdowns. <span className="highlight">No Inflated Metrics.</span>
           </h1>
-          <p className="section-subtitle" style={{ maxWidth: '60ch' }}>
-            How we help local businesses and B2B brands turn slow or outdated digital presence into qualified enquiries.
+          <p>
+            Honest technical breakdowns of systems we built — verified client case-study numbers are published via our CMS as tracking completes.
           </p>
         </div>
-      </section>
+      </header>
 
-      <section className="section-pad">
+      <section className="section-pad" style={{ paddingTop: '32px' }}>
         <div className="container">
           <div className="filter-chips" role="group" aria-label="Filter case studies">
             {[
@@ -102,51 +120,70 @@ export default function CaseStudies() {
           ) : (
             <div className="case-grid">
               {filtered.map((study) => (
-                <article key={study.id} className="case-card-new">
-                  <div className="work-card-top">
-                    <span className="work-category">{study.tag}</span>
-                    <span className="live-badge">{study.hardMetric}</span>
-                  </div>
-
-                  <div>
-                    <h2 style={{ fontSize: '1.35rem', marginBottom: '4px' }}>{study.company}</h2>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>{study.hook}</p>
-                  </div>
-
-                  <div className="case-psr">
-                    <div>
-                      <strong>Problem: </strong>
-                      <span>{study.challenge || 'Needed a faster, clearer digital presence to capture customer enquiries.'}</span>
-                    </div>
-                    <div>
-                      <strong>Solution: </strong>
-                      <span>{study.solution || study.outcome}</span>
-                    </div>
-                    <div>
-                      <strong>Result: </strong>
-                      <span>{study.outcome} ({study.hardMetric})</span>
-                    </div>
-                  </div>
-
-                  <div className="work-card-footer">
-                    <div className="stack-pills">
-                      {(study.techUsed || []).map((tech, idx) => (
-                        <span key={idx} className="stack-pill">{tech}</span>
-                      ))}
-                    </div>
-                    {study.link && (
-                      study.link.startsWith('/') ? (
-                        <Link to={study.link} className="visit-link">
-                          View Project <ArrowUpRight size={15} aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <a href={study.link} target="_blank" rel="noopener noreferrer" className="visit-link">
-                          Visit Live Site <ArrowUpRight size={15} aria-hidden="true" />
-                        </a>
-                      )
+                <TiltCard key={study.id} maxTilt={4}>
+                  <article className="case-card-new" style={{ height: '100%' }}>
+                    {study.previewImage && (
+                      <div className="work-preview-frame">
+                        <div className="work-preview-bar">
+                          <div className="mac-dots" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                          </div>
+                        </div>
+                        <img
+                          src={study.previewImage}
+                          alt={`${study.company} project preview`}
+                          className="work-preview-img"
+                          loading="lazy"
+                        />
+                      </div>
                     )}
-                  </div>
-                </article>
+                    <div className="work-title-row">
+                      <span className="review-tag">{study.tag}</span>
+                      <span className="work-metric">{study.hardMetric}</span>
+                    </div>
+
+                    <div>
+                      <h2 style={{ fontSize: '1.35rem', marginBottom: '4px' }}>{study.company}</h2>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-muted)' }}>{study.hook}</p>
+                    </div>
+
+                    <div className="case-psr">
+                      <div>
+                        <strong>Problem: </strong>
+                        <span>{study.challenge || 'Needed a faster, clearer digital presence to capture customer enquiries.'}</span>
+                      </div>
+                      <div>
+                        <strong>Solution: </strong>
+                        <span>{study.solution || study.outcome}</span>
+                      </div>
+                      <div>
+                        <strong>Outcome / Status: </strong>
+                        <span>{study.outcome} ({study.hardMetric})</span>
+                      </div>
+                    </div>
+
+                    <div className="work-card-footer">
+                      <div className="stack-pills">
+                        {(study.techUsed || []).map((tech, idx) => (
+                          <span key={idx} className="stack-pill">{tech}</span>
+                        ))}
+                      </div>
+                      {study.link && (
+                        study.link.startsWith('/') ? (
+                          <Link to={study.link} className="visit-link">
+                            View Project <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <a href={study.link} target="_blank" rel="noopener noreferrer" className="visit-link">
+                            Visit Live Site <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        )
+                      )}
+                    </div>
+                  </article>
+                </TiltCard>
               ))}
             </div>
           )}

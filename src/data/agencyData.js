@@ -1,15 +1,56 @@
 export const AGENCY_INFO = {
   name: 'SoftAppix',
+  domain: 'softappix.in',
+  website: 'https://softappix.in',
   email: 'softappix@gmail.com',
   phone: '+91 8517072252',
   whatsappUrl: 'https://wa.me/918517072252?text=Hi%20SoftAppix%2C%20I%20would%20like%20to%20start%20a%20project.',
+  calUrl: 'https://cal.com/softappix/30min',
   city: 'Indore, Madhya Pradesh, India',
+  taglineHindi: 'हर ग्राहक को जवाब।',
+  taglineEnglish: 'Every customer gets an answer.',
+  scopingNote: 'Every build is scoped 1-on-1 in a 15-min call & quoted per requirement.',
   socials: [
     { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'Twitter / X', href: 'https://twitter.com' }
+    { label: 'Instagram', href: 'https://instagram.com' }
   ]
 }
+
+export const HERO_CONVERSATIONS = [
+  {
+    id: 'missed-call',
+    tabLabel: 'Missed Call',
+    channel: 'Auto SMS + WhatsApp · 8s',
+    messages: [
+      { sender: 'customer', text: 'Hi, called twice about website & booking setup — are you open?' },
+      { sender: 'softappix', text: 'Sorry we missed your call! Our automated desk can share pricing or book a 15-minute slot right here.' },
+      { sender: 'customer', text: 'Yes please, tomorrow at 4 PM works for us.' }
+    ],
+    outcome: 'Lead captured before calling a competitor'
+  },
+  {
+    id: 'whatsapp-lead',
+    tabLabel: 'WhatsApp Lead',
+    channel: '2-Tap Intake · Instant',
+    messages: [
+      { sender: 'customer', text: 'Need a fast catalog website + WhatsApp quote button for our B2B wholesale unit.' },
+      { sender: 'softappix', text: 'Got it — we shipped a similar B2B portal that tripled enquiries. Want a 14-day scope today?' },
+      { sender: 'customer', text: 'Sure, send the checklist and call link.' }
+    ],
+    outcome: 'Direct enquiry logged in Postgres & WhatsApp'
+  },
+  {
+    id: 'clinic-booking',
+    tabLabel: 'Client Booking',
+    channel: 'Cal.com + Reminder Flow',
+    messages: [
+      { sender: 'customer', text: 'Do you build mobile apps + appointment reminders for clinics and local teams?' },
+      { sender: 'softappix', text: 'Yes — online booking, automated WhatsApp reminders, and a simple staff dashboard with zero tech jargon.' },
+      { sender: 'customer', text: 'Booked the 3 PM review call on softappix.in!' }
+    ],
+    outcome: 'Confirmed booking synced automatically'
+  }
+]
 
 export const MARQUEE_KEYWORDS = [
   'Web Development',
@@ -77,50 +118,177 @@ export const BLUEPRINT_SPECS = {
   }
 }
 
+export const SOUNDS_FAMILIAR_PROBLEMS = [
+  {
+    code: 'GAP 01',
+    icon: 'gauge',
+    title: '4–6s mobile load times',
+    problem: 'Heavy templates stall on 4G — buyers leave before reading your offer.',
+    fix: 'Sub-0.9s Vite & React pages built for instant first paint.',
+    cost: 'Lost traffic you paid for'
+  },
+  {
+    code: 'GAP 02',
+    icon: 'inbox',
+    title: 'Enquiries lost in email',
+    problem: '10-field forms create friction. Without 2-tap WhatsApp, leads cool off.',
+    fix: 'Instant 2-tap WhatsApp + real-time lead notifications.',
+    cost: 'Missed hot buyers'
+  },
+  {
+    code: 'GAP 03',
+    icon: 'workflow',
+    title: 'Manual copy-paste work',
+    problem: 'Disconnected sheets and follow-ups drain hours every single week.',
+    fix: 'Automated lead routing, catalog sync, and follow-up flows.',
+    cost: '15+ hrs/week wasted'
+  }
+]
+
 export const SERVICES_LIST = [
   {
-    id: 'web-development',
+    id: 'automations',
     code: '01',
-    title: 'Web Development',
-    outcome: 'Turn local searches and ad clicks into qualified enquiries with a sub-second website.',
+    title: 'AI & Lead Automations',
+    timeline: '7–14 days typical build',
+    quoteMode: 'Custom quote after 15-min scoping call',
+    previewImage: '/assets/automation-sandbox.jpg',
+    outcome: 'Custom WhatsApp, missed-call, and CRM reply flows engineered around how your business handles incoming leads.',
     bullets: [
-      'Mobile-first UI built from 360px up with zero layout shift',
-      'Direct WhatsApp, call, and Supabase-backed lead forms',
-      'Clean technical SEO, Open Graph tags, and Netlify edge hosting'
+      'Instant SMS & WhatsApp follow-up on missed calls or web enquiries',
+      'AI triage flows for common customer FAQs & Cal.com slot booking',
+      'Automatic lead sync to Google Sheets, Postgres/Supabase & staff alerts'
+    ]
+  },
+  {
+    id: 'web-development',
+    code: '02',
+    title: 'Websites & B2B Portals',
+    timeline: '10–14 days typical build',
+    quoteMode: 'Quoted per page & catalog complexity',
+    previewImage: '/assets/alacrity-preview.webp',
+    outcome: 'Fast, mobile-first business websites and searchable product catalogs built for direct WhatsApp and call enquiries.',
+    bullets: [
+      'Responsive layouts tested from 360px phones up to wide desktops',
+      'Structured SKU catalogs with instant category filtering & quote triggers',
+      'Clean technical SEO, Open Graph tags, and edge deployment on Netlify'
     ]
   },
   {
     id: 'software-mobile',
-    code: '02',
-    title: 'Software & Mobile Apps',
-    outcome: 'Replace messy spreadsheets and manual tracking with custom apps your team actually uses.',
-    bullets: [
-      'Cross-platform mobile apps (iOS & Android) and React web portals',
-      'Role-based admin dashboards with real-time database sync',
-      'Scalable backend APIs engineered for B2B and B2C operations'
-    ]
-  },
-  {
-    id: 'automations',
     code: '03',
-    title: 'Business Automations',
-    outcome: 'Save 15+ hours every week by automating lead follow-ups, reports, and repetitive tasks.',
+    title: 'Mobile Apps & Custom Software',
+    timeline: '3–5 weeks typical build',
+    quoteMode: 'Scoped per workflow & user roles',
+    previewImage: '/assets/mobile-portal-preview.jpg',
+    outcome: 'Tailored iOS/Android companion apps and React web portals replacing scattered spreadsheets across your team.',
     bullets: [
-      'Instant WhatsApp & email notifications when new leads arrive',
-      'Automated CRM, Google Sheets, and invoice workflow triggers',
-      'Custom AI assistants for customer triage and catalog queries'
+      'Owner & staff portals with live order, booking, and enquiry tracking',
+      'Role-based Supabase / Node backends with real-time sync',
+      'Clean dashboards built specifically for daily store or plant operations'
     ]
   },
   {
     id: 'logo-design',
     code: '04',
-    title: 'Logo & Brand Design',
-    outcome: 'Look established from day one with a crisp, memorable identity built for digital and print.',
+    title: 'Logo & Brand Systems',
+    timeline: '5–7 days typical build',
+    quoteMode: 'Standalone or bundled on scoping call',
+    previewImage: '/assets/brand-kit-preview.jpg',
+    outcome: 'Sharp geometric logos, color tokens, and stationery assets ready for digital, packaging, and print from day one.',
     bullets: [
-      'Custom geometric wordmarks and scalable SVG app icons',
-      'Cohesive color palette and typography system for web & packaging',
-      'Ready-to-use social media, visiting card, and pitch assets'
+      'Scalable SVG marks, light/dark lockups, and favicon packs',
+      'Strict color contrast palette and paired display/body typography',
+      'Visiting card, social banner, and starter brand guideline specs'
     ]
+  }
+]
+
+export const WHO_WE_SERVE = [
+  {
+    id: 'local',
+    tag: 'LOCAL',
+    icon: 'store',
+    title: 'Local Businesses',
+    description: 'Clinics, showrooms & local services pairing fast mobile pages with instant missed-call and WhatsApp reply automation.',
+    deliverables: ['Booking-ready mobile storefront UI', '2-tap WhatsApp + missed-call auto-reply', 'Local SEO & Google Maps integration'],
+    previewImage: '/assets/local-clinic-preview.jpg',
+    previewAlt: 'Local business storefront and mobile appointment booking mockup',
+    previewTitle: 'Booking & Local Storefront Blueprint',
+    previewStats: [
+      { label: 'Booking Path', value: '2 taps' },
+      { label: 'Auto Reply', value: '< 10 sec' },
+      { label: 'Pricing Model', value: 'On Meet' }
+    ]
+  },
+  {
+    id: 'b2b',
+    tag: 'B2B',
+    icon: 'factory',
+    title: 'B2B & Exporters',
+    description: 'Manufacturers & wholesale suppliers showcasing searchable SKU catalogs cleanly on mobile with direct RFQ capture.',
+    deliverables: ['Mobile-first product & spec catalogs', 'Category filters for 50+ industrial SKUs', 'Direct WhatsApp & quote intake forms'],
+    previewImage: '/assets/alacrity-preview.webp',
+    previewAlt: 'Alacrity Enterprises B2B industrial catalog preview',
+    previewTitle: 'Alacrity Enterprises · B2B Web Catalog',
+    previewStats: [
+      { label: 'SKU Filtering', value: 'Instant' },
+      { label: 'Mobile Layout', value: '360px+' },
+      { label: 'Quote Flow', value: 'Direct' }
+    ]
+  },
+  {
+    id: 'd2c',
+    tag: 'BRANDS',
+    icon: 'bag',
+    title: 'Consumer & Product Brands',
+    description: 'Visual launch websites paired with crisp geometric brand kits, packaging consistency, and instant order/enquiry triage.',
+    deliverables: ['Logo mark, color swatches & typography system', 'High-contrast product launch landing pages', 'Automated customer enquiry notifications'],
+    previewImage: '/assets/brand-kit-preview.jpg',
+    previewAlt: 'Minimalist brand identity kit, stationery cards, and color swatches',
+    previewTitle: 'Brand Identity & Launch System',
+    previewStats: [
+      { label: 'Deliverables', value: 'SVG + Print' },
+      { label: 'Type System', value: 'Paired' },
+      { label: 'Turnaround', value: '5–7 days' }
+    ]
+  },
+  {
+    id: 'enterprise',
+    tag: 'OPERATIONS',
+    icon: 'building',
+    title: 'Growing Teams & Portals',
+    description: 'Custom admin panels, role-based dashboards & companion mobile apps engineered around how your staff already works.',
+    deliverables: ['Custom owner & staff portal permissions', 'Real-time Postgres / Supabase data sync', 'Automated weekly status & alert webhooks'],
+    previewImage: '/assets/mobile-portal-preview.jpg',
+    previewAlt: 'Custom operations dashboard and synced mobile companion app mockup',
+    previewTitle: 'Custom Operations & Mobile Portal',
+    previewStats: [
+      { label: 'Platforms', value: 'Web + App' },
+      { label: 'Database', value: 'Supabase' },
+      { label: 'Scope', value: 'Bespoke' }
+    ]
+  }
+]
+
+export const WHY_SOFTAPPIX_PILLARS = [
+  {
+    code: '01',
+    metric: '1-on-1 Meet',
+    title: 'Scoped on your workflow, never a template',
+    description: 'Every website, automation, and app is discussed on a 15-minute call and quoted around what you actually need.'
+  },
+  {
+    code: '02',
+    metric: 'Direct Code',
+    title: 'Built by the founders shipping your work',
+    description: 'Talk directly to the engineers building your WhatsApp flows, mobile UI, and database — zero middleman handoffs.'
+  },
+  {
+    code: '03',
+    metric: '< 24h SLA',
+    title: 'Lightweight builds tested on real phones',
+    description: 'Clean React & Vite builds engineered for fast 4G loading in India, paired with full code ownership and support.'
   }
 ]
 
@@ -131,11 +299,13 @@ export const LIVE_PROJECTS = [
     category: 'Web',
     categorySlug: 'web',
     status: 'LIVE',
-    summary: 'B2B industrial wholesale & export showcase with searchable product catalogs and direct enquiry capture.',
-    metric: '+300% B2B Leads',
+    summary: 'Mobile-first B2B wholesale website & catalog built for industrial tapes and packaging buyers with category filtering and WhatsApp enquiry.',
+    metric: 'Live Client Website',
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     url: 'https://alacrityenterprises.com',
-    logo: '/assets/alacrity-logo.svg'
+    ctaLabel: 'Visit Live Site',
+    logo: '/assets/alacrity-logo.svg',
+    previewImage: '/assets/alacrity-preview.webp'
   },
   {
     id: 'globaltech',
@@ -143,68 +313,93 @@ export const LIVE_PROJECTS = [
     category: 'Web',
     categorySlug: 'web',
     status: 'LIVE',
-    summary: 'Industrial maintenance & B2B service portal structured for rapid technical evaluation and quote requests.',
-    metric: '2.4x Faster Quotes',
+    summary: 'Industrial maintenance service portal structured around clear capability matrices and direct technical quote capture.',
+    metric: 'B2B Portal Build',
     stack: ['HTML5', 'Tailwind CSS', 'SEO'],
-    url: 'https://softappix.netlify.app/case-studies',
-    logo: '/assets/globaltech-logo.svg'
-  },
-  {
-    id: 'softappix-portal',
-    name: 'SoftAppix Lead & Case CMS',
-    category: 'Software',
-    categorySlug: 'software',
-    status: 'LIVE',
-    summary: 'Full-stack React + Supabase admin workspace for managing client enquiries and publishing live case studies.',
-    metric: '< 24h Lead Triage',
-    stack: ['React', 'Vite', 'Supabase'],
-    url: '/case-studies',
-    internal: true,
-    logo: '/assets/logo-placeholder.svg'
-  },
-  {
-    id: 'lead-router',
-    name: 'Instant Lead-to-WhatsApp Flow',
-    category: 'Automation',
-    categorySlug: 'automation',
-    status: 'LIVE',
-    summary: 'Automated intake pipeline that logs web enquiries into Postgres and routes instant summaries to sales.',
-    metric: '100% Lead Capture',
-    stack: ['Supabase', 'Webhooks', 'WhatsApp'],
     url: '/#contact',
     internal: true,
-    logo: '/assets/favicon-placeholder.svg'
+    ctaLabel: 'Request Similar Build',
+    logo: '/assets/globaltech-logo.svg',
+    previewImage: '/assets/globaltech-preview.webp'
+  },
+  {
+    id: 'ai-intake-sandbox',
+    name: 'AI & WhatsApp Intake Flow',
+    category: 'Automation',
+    categorySlug: 'automation',
+    status: 'DEMO',
+    summary: 'Interactive automation architecture combining missed-call replies, WhatsApp FAQ triage, Postgres logging, and Cal.com scheduling.',
+    metric: 'Architecture Sandbox',
+    stack: ['WhatsApp API', 'Supabase', 'Cal.com'],
+    url: '/#services',
+    internal: true,
+    ctaLabel: 'Try Live Sandbox',
+    logo: '/assets/softappix-symbol.svg',
+    previewImage: '/assets/automation-sandbox.jpg'
+  },
+  {
+    id: 'portal-blueprint',
+    name: 'SoftAppix Operations & Mobile UI',
+    category: 'Software',
+    categorySlug: 'software',
+    status: 'DEMO',
+    summary: 'Custom React + Supabase portal and mobile interface designed for multi-role lead triage, bookings, and staff visibility.',
+    metric: 'System Blueprint',
+    stack: ['React', 'Vite', 'Supabase'],
+    url: '/#services',
+    internal: true,
+    ctaLabel: 'Preview Modules',
+    logo: '/assets/softappix-symbol.svg',
+    previewImage: '/assets/mobile-portal-preview.jpg'
   }
 ]
 
 export const CLIENT_REVIEWS = [
   {
     id: 1,
-    quote: 'SoftAppix rebuilt our wholesale catalog from scratch. International buyers can finally browse our industrial tape specs on mobile and send enquiries in two taps.',
-    author: 'Rajesh Sharma',
-    role: 'Director, Alacrity Enterprises',
-    tag: 'B2B Wholesale • +300% Leads'
+    isPlaceholderSlot: true,
+    screenshot: null,
+    screenshotHint: 'Client Review Screenshot Slot · Ready for WhatsApp / Google capture',
+    quote: 'Mobile-first B2B catalog shipped for industrial wholesale buyers. Client quote & verification screenshot ready to add after review collection.',
+    author: 'Alacrity Enterprises',
+    role: 'Client Representative · Live Website (alacrityenterprises.com)',
+    logo: '/assets/alacrity-logo.svg',
+    initials: 'AE',
+    tag: 'Live Project · B2B Catalog'
   },
   {
     id: 2,
-    quote: 'No agency jargon, no delays. They understood our maintenance service model in one call and shipped a clean, fast portal that our enterprise clients trust.',
-    author: 'Vikram Patel',
-    role: 'Operations Head, Global Tech Industries',
-    tag: 'Industrial B2B • Live Portal'
+    isPlaceholderSlot: true,
+    screenshot: null,
+    screenshotHint: 'Client Review Screenshot Slot · Ready for verified feedback image',
+    quote: 'Structured B2B industrial maintenance website and technical quote layout. Placeholder slot ready to populate with final client quote.',
+    author: 'Global Tech Industries',
+    role: 'Operations Contact · B2B Portal Build',
+    logo: '/assets/globaltech-logo.svg',
+    initials: 'GT',
+    tag: 'Web Portal · B2B Services'
   },
   {
     id: 3,
-    quote: 'Our clinic and local store needed a logo, a fast booking page, and WhatsApp automation. SoftAppix delivered all three within two weeks.',
-    author: 'Dr. Neha Verma',
-    role: 'Founder, Indore Care Clinic',
-    tag: 'Local Business • Web + Brand'
+    isPlaceholderSlot: true,
+    screenshot: null,
+    screenshotHint: 'Upload WhatsApp or Google review screenshot in agencyData.js',
+    quote: 'Ready-to-fill review card for an AI & WhatsApp lead-automation build. Add client quote, business name, city, and outcome.',
+    author: 'Client Name · Owner',
+    role: 'Business Name · City (Update Post-Launch)',
+    initials: 'AI',
+    tag: 'Review Slot · AI Automation'
   },
   {
     id: 4,
-    quote: 'Having one team handle our React dashboard, mobile responsiveness, and automated enquiry alerts saved us months of back-and-forth.',
-    author: 'Ankit Joshi',
-    role: 'Co-Founder, RetailSync',
-    tag: 'Custom Software • Automation'
+    isPlaceholderSlot: true,
+    screenshot: null,
+    screenshotHint: 'Upload WhatsApp or Google review screenshot in agencyData.js',
+    quote: 'Ready-to-fill testimonial slot covering custom software, mobile app delivery, and 15-min scoping call experience.',
+    author: 'Client Name · Founder',
+    role: 'Company Name · Custom Software Build',
+    initials: 'SW',
+    tag: 'Review Slot · Custom Software'
   }
 ]
 
@@ -212,29 +407,41 @@ export const STATS_STRIP = [
   { value: '20+', label: 'Projects Shipped' },
   { value: '15+', label: 'Happy Clients' },
   { value: '< 24h', label: 'Reply Time' },
-  { value: '99%', label: 'On-Time Delivery' }
+  { value: '15-min', label: 'Scoping & Custom Quote' }
 ]
 
 export const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Brief',
-    description: 'We map your business goal, target buyers, and exact scope in one focused 20-minute call.'
+    duration: 'Day 1 · 20 min',
+    description: 'We map your business goal, target buyers, and exact scope in one focused call.',
+    clientInput: 'Share your goals, examples you like & target launch window.',
+    deliverable: 'Clear scope checklist, milestone plan & fixed quote.'
   },
   {
     step: '02',
     title: 'Design',
-    description: 'You review clickable mobile & desktop blueprints before we write production code.'
+    duration: 'Days 2–4',
+    description: 'You review clickable mobile & desktop blueprints before we write production code.',
+    clientInput: 'Give direct feedback on layout, copy & brand direction.',
+    deliverable: 'Responsive UI blueprint + color & typography system.'
   },
   {
     step: '03',
     title: 'Build',
-    description: 'We engineer fast, accessible code, wire up your database/automations, and test at every breakpoint.'
+    duration: 'Days 5–12',
+    description: 'We engineer fast, accessible code, wire up your database/automations, and test at every breakpoint.',
+    clientInput: 'Test our staging preview link directly on your phone.',
+    deliverable: 'Production React/web build + WhatsApp & DB workflows.'
   },
   {
     step: '04',
     title: 'Launch & Support',
-    description: 'We deploy to edge hosting, verify SEO & speed, and stay on call for updates and growth.'
+    duration: 'Day 14+',
+    description: 'We deploy to edge hosting, verify SEO & speed, and stay on call for updates and growth.',
+    clientInput: 'Approve go-live on softappix.in or your custom domain.',
+    deliverable: 'Live SSL deployment, SEO sitemap & 30-day launch care.'
   }
 ]
 
@@ -242,22 +449,33 @@ export const TEAM_MEMBERS = [
   {
     name: 'Aashutosh Kumar',
     role: 'Founder & Lead Full-Stack Engineer',
-    bio: 'Leads architecture, React/Node builds, and workflow automations. 20+ projects shipped for local SMBs and B2B exporters.',
-    photo: '/assets/founder-placeholder.svg',
+    location: 'Indore, MP · Remote Worldwide',
+    focus: 'Websites, React/Supabase Portals, Mobile Apps & APIs',
+    coreStack: 'React, Vite, Node.js, Supabase, Tailwind',
+    experienceSlot: '20+ builds delivered — add exact specialization & personal bio notes here',
+    bio: 'Leads frontend engineering, custom database architecture, and mobile-first builds from 360px up. Ready-to-fill slot for founder background, technical milestones, and direct profile links.',
+    photo: '/assets/aashutosh-photo.jpg',
     socials: [
       { label: 'Email', href: 'mailto:softappix@gmail.com' },
       { label: 'WhatsApp', href: 'https://wa.me/918517072252' },
+      { label: 'Book a 15-min Call', href: 'https://cal.com/softappix/30min' },
       { label: 'LinkedIn', href: 'https://linkedin.com' }
     ]
   },
   {
-    name: 'SoftAppix Design & QA Desk',
-    role: 'UI/UX, Brand Systems & Automation Specialists',
-    bio: 'Dedicated Indore-based specialists crafting logos, mobile-first interfaces, and real-device performance audits.',
-    photo: '/assets/logo-placeholder.svg',
+    name: 'Purvi Rathi',
+    role: 'Co-founder · AI Automation & Operations',
+    location: 'Indore, MP · Remote Worldwide',
+    focus: 'AI & WhatsApp Reply Flows, Discovery Meets & Client Ops',
+    coreStack: 'WhatsApp Workflows, Cal.com Routing, Webhooks, CRM Sync',
+    experienceSlot: 'Automation workflows & client scoping — upload photo & fill bio when ready',
+    bio: 'Leads 15-minute discovery calls, customer response automation workflows, and smooth project delivery. Ready-to-fill placeholder slot for full co-founder bio, LinkedIn URL, and headshot.',
+    photo: '/assets/purvi-avatar.jpg',
     socials: [
+      { label: 'WhatsApp', href: 'https://wa.me/918517072252' },
+      { label: 'Book a 15-min Call', href: 'https://cal.com/softappix/30min' },
       { label: 'Email', href: 'mailto:softappix@gmail.com' },
-      { label: 'Instagram', href: 'https://instagram.com' }
+      { label: 'LinkedIn', href: 'https://linkedin.com' }
     ]
   }
 ]
@@ -266,13 +484,12 @@ export const FALLBACK_CASE_STUDIES = [
   {
     id: 1,
     company: 'Alacrity Enterprises',
-    hook: 'B2B Industrial Wholesale & Export Platform',
-    challenge: 'Their previous static presence failed to showcase 50+ industrial tape SKUs clearly on mobile, causing international B2B buyers to drop off.',
-    solution: 'Engineered a fast, mobile-first catalog website with category filtering, clear spec sheets, and direct enquiry capture.',
-    outcome: 'Turned mobile product discovery into qualified wholesale enquiries.',
-    hardMetric: '+300% B2B Leads',
-    lead_increase: '↑ 300%',
-    bounce_rate: '↓ 80%',
+    hook: 'B2B Industrial Wholesale Catalog (Build Breakdown)',
+    previewImage: '/assets/alacrity-preview.webp',
+    challenge: 'Mobile B2B buyers needed a clean, quick way to browse industrial tapes & packaging categories and submit wholesale enquiries from any phone.',
+    solution: 'Built a lightweight HTML5, Tailwind CSS, and JavaScript catalog website structured for instant category filtering and direct WhatsApp enquiry links.',
+    outcome: 'Live production catalog at alacrityenterprises.com — formal post-launch case metrics not yet published.',
+    hardMetric: 'Live Catalog · Web',
     techUsed: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     tag: 'Web Development',
     link: 'https://alacrityenterprises.com'
@@ -280,29 +497,28 @@ export const FALLBACK_CASE_STUDIES = [
   {
     id: 2,
     company: 'Global Tech Industries',
-    hook: 'Industrial Maintenance & B2B Service Portal',
-    challenge: 'Enterprise prospects could not quickly verify service capabilities or request technical evaluations online.',
-    solution: 'Built a structured B2B service portal with clear capability matrices and a streamlined quote request workflow.',
-    outcome: 'Cut quote turnaround friction and improved buyer trust on first visit.',
-    hardMetric: '2.4x Faster Quotes',
-    seo_ranking: 'Top 5 Local',
-    organic_traffic: '+140%',
+    hook: 'Industrial Maintenance Service Portal (Build Breakdown)',
+    previewImage: '/assets/globaltech-preview.webp',
+    challenge: 'B2B prospects needed quick access to maintenance service capabilities and a direct path to request technical quotations.',
+    solution: 'Engineered a responsive service portal layout organizing industrial offerings and streamlining quote requests without multi-page clutter.',
+    outcome: 'Complete B2B web portal architecture ready for custom deployment and enquiry routing.',
+    hardMetric: 'B2B Portal Build',
     techUsed: ['HTML5', 'Tailwind CSS', 'Technical SEO'],
     tag: 'Digital Strategy',
-    link: 'https://softappix.netlify.app/case-studies'
+    link: '/work'
   },
   {
     id: 3,
     company: 'SoftAppix Intake Automation',
-    hook: 'Automated Lead Routing & Admin Workspace',
-    challenge: 'Local businesses lose up to 60% of leads when form enquiries sit unread in an inbox for hours.',
-    solution: 'Built a React + Supabase intake dashboard paired with instant WhatsApp routing for sub-minute response.',
-    outcome: 'Every web enquiry is logged, categorized, and ready for immediate follow-up.',
-    hardMetric: '< 60s Lead Alert',
-    lead_increase: '100% Tracked',
-    techUsed: ['React', 'Supabase', 'Webhooks'],
+    hook: 'AI, WhatsApp & Lead Triage Architecture',
+    previewImage: '/assets/automation-sandbox.jpg',
+    challenge: 'Local and B2B businesses lose enquiries when missed calls or contact form messages sit unanswered for hours.',
+    solution: 'Combined instant SMS/WhatsApp auto-reply flows, Cal.com 15-minute slot booking, and Supabase Postgres logging tailored per client workflow.',
+    outcome: 'Custom-scoped per business so every customer receives an immediate response.',
+    hardMetric: 'Custom Scope · < 60s Flow',
+    techUsed: ['WhatsApp API', 'Supabase', 'Cal.com'],
     tag: 'Software Development',
-    link: '/#contact'
+    link: '/#services'
   }
 ]
 
