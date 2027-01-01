@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58" fill="none">
-  <!-- Top speech bubble: sharp bottom-left corner -->
-  <path d="M22 4H30C38.8366 4 46 11.1634 46 20V20C46 25.5228 41.5228 30 36 30H4V22C4 12.0589 12.0589 4 22 4Z" fill="#1C1917"/>
-  <!-- Bottom speech bubble: sharp top-right corner -->
-  <path d="M18 32H60V36C60 45.9411 51.9411 54 42 54H34C25.1634 54 18 46.8366 18 38V32Z" fill="#EA580C"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72"><title>softappix</title><path fill="#1C1917" d="M17 0H47C56.389 0 64 7.611 64 17C64 26.389 56.389 34 47 34L0 34V17C0 7.611 7.611 0 17 0Z"/><path fill="#EA580C" d="M63 72H33C23.611 72 16 64.389 16 55C16 45.611 23.611 38 33 38H80V55C80 64.389 72.389 72 63 72Z"/></svg>

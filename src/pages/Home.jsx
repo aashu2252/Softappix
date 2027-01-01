@@ -79,7 +79,7 @@ export default function Home() {
       {/* 1. FULL-SIZED HERO */}
       <section className="hero-full" id="hero">
         <div className="hero-cropped-bubbles" aria-hidden="true">
-          <BrandSymbol size={360} variant="dark" />
+          <BrandSymbol size={420} variant="dark" />
         </div>
         <div className="container">
           <div className="hero-grid">

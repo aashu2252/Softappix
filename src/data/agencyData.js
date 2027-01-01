@@ -63,61 +63,6 @@ export const MARQUEE_KEYWORDS = [
   'SEO & Core Web Vitals'
 ]
 
-export const BLUEPRINT_SPECS = {
-  web: {
-    id: 'web',
-    label: 'Web Build',
-    code: 'SPEC-01',
-    title: 'Conversion-Ready Websites',
-    stack: ['React / Vite', 'Semantic HTML', 'Edge CDN'],
-    metrics: [
-      { label: 'Mobile Lighthouse', value: '95+' },
-      { label: 'First Paint', value: '< 0.9s' },
-      { label: 'Lead Capture', value: 'WhatsApp + Form' }
-    ],
-    deliverable: 'Responsive site, on-page SEO, analytics, and 30-day launch support.'
-  },
-  software: {
-    id: 'software',
-    label: 'Software & Mobile',
-    code: 'SPEC-02',
-    title: 'Custom Apps & Dashboards',
-    stack: ['React Native', 'Node / Python', 'Supabase'],
-    metrics: [
-      { label: 'Platforms', value: 'iOS + Android + Web' },
-      { label: 'Auth & Roles', value: 'Row-Level Security' },
-      { label: 'Uptime Target', value: '99.9%' }
-    ],
-    deliverable: 'Production web/mobile app, admin dashboard, and documented API.'
-  },
-  automation: {
-    id: 'automation',
-    label: 'Automations',
-    code: 'SPEC-03',
-    title: 'Zero-Manual Workflows',
-    stack: ['Webhooks', 'WhatsApp API', 'AI Agents'],
-    metrics: [
-      { label: 'Lead Response', value: '< 30 sec' },
-      { label: 'Manual Hours Saved', value: '15+ hrs/wk' },
-      { label: 'CRM Sync', value: 'Real-time' }
-    ],
-    deliverable: 'Automated lead routing, invoice/report triggers, and instant alerts.'
-  },
-  brand: {
-    id: 'brand',
-    label: 'Logo & Identity',
-    code: 'SPEC-04',
-    title: 'Sharp Visual Identities',
-    stack: ['Vector SVG', 'Color Tokens', 'Brand Kit'],
-    metrics: [
-      { label: 'Formats', value: 'SVG, PNG, WebP' },
-      { label: 'Revisions', value: '3 Rounds' },
-      { label: 'Turnaround', value: '5–7 Days' }
-    ],
-    deliverable: 'Primary & icon logos, typography pairing, and social/print kit.'
-  }
-}
-
 export const SOUNDS_FAMILIAR_PROBLEMS = [
   {
     code: 'GAP 01',
@@ -357,9 +302,6 @@ export const LIVE_PROJECTS = [
 export const CLIENT_REVIEWS = [
   {
     id: 1,
-    isPlaceholderSlot: true,
-    screenshot: null,
-    screenshotHint: 'Client Review Screenshot Slot · Ready for WhatsApp / Google capture',
     quote: 'Mobile-first B2B catalog shipped for industrial wholesale buyers. Client quote & verification screenshot ready to add after review collection.',
     author: 'Alacrity Enterprises',
     role: 'Client Representative · Live Website (alacrityenterprises.com)',
@@ -369,9 +311,6 @@ export const CLIENT_REVIEWS = [
   },
   {
     id: 2,
-    isPlaceholderSlot: true,
-    screenshot: null,
-    screenshotHint: 'Client Review Screenshot Slot · Ready for verified feedback image',
     quote: 'Structured B2B industrial maintenance website and technical quote layout. Placeholder slot ready to populate with final client quote.',
     author: 'Global Tech Industries',
     role: 'Operations Contact · B2B Portal Build',
@@ -381,9 +320,6 @@ export const CLIENT_REVIEWS = [
   },
   {
     id: 3,
-    isPlaceholderSlot: true,
-    screenshot: null,
-    screenshotHint: 'Upload WhatsApp or Google review screenshot in agencyData.js',
     quote: 'Ready-to-fill review card for an AI & WhatsApp lead-automation build. Add client quote, business name, city, and outcome.',
     author: 'Client Name · Owner',
     role: 'Business Name · City (Update Post-Launch)',
@@ -392,9 +328,6 @@ export const CLIENT_REVIEWS = [
   },
   {
     id: 4,
-    isPlaceholderSlot: true,
-    screenshot: null,
-    screenshotHint: 'Upload WhatsApp or Google review screenshot in agencyData.js',
     quote: 'Ready-to-fill testimonial slot covering custom software, mobile app delivery, and 15-min scoping call experience.',
     author: 'Client Name · Founder',
     role: 'Company Name · Custom Software Build',
